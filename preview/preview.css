@@ -1,0 +1,44 @@
+/*
+ * The app's real stylesheet, plus the one thing the preview build has to add.
+ *
+ * `@tailwindcss/vite` roots its automatic content detection at the Vite `root`,
+ * which this config points at `preview/`. Left alone it would scan four mock
+ * modules, find almost no class names and emit an 8 kB stylesheet — the app
+ * renders completely unstyled. `@source` points it back at the components that
+ * actually carry the classes.
+ *
+ * This is additive only: `src/index.css` below is the same file the production
+ * build uses, imported unchanged.
+ */
+
+@import "../src/index.css";
+
+@source "../src";
+
+/*
+ * Room for the preview banner.
+ *
+ * The banner is fixed, and so are the sidebar and the app header — padding on
+ * `body` alone would leave both of them sliding underneath it. These three
+ * rules exist only in the preview build; nothing in `src/` knows about them.
+ */
+:root {
+  --preview-banner-h: 26px;
+}
+
+body {
+  padding-top: var(--preview-banner-h);
+}
+
+[data-slot="sidebar-container"] {
+  top: var(--preview-banner-h);
+  height: calc(100svh - var(--preview-banner-h));
+}
+
+[data-slot="sidebar-wrapper"] {
+  min-height: calc(100svh - var(--preview-banner-h));
+}
+
+header[class~="sticky"] {
+  top: var(--preview-banner-h);
+}
