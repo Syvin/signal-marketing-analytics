@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Optic Engine Analytics — dark-first design system (PLAN §7).
+ *
+ * Dark-only at launch: one polished theme expressed entirely through shadcn's
+ * CSS-variable tokens, so a light variant later is a token block here, not
+ * component work. Surfaces layer by borders + slightly lighter backgrounds
+ * (bg -> card -> popover), never drop shadows — that is what reads as depth on dark.
+ *
+ * Chart series colours are the validated categorical palette; they PASS the
+ * lightness band, chroma floor, adjacent-pair CVD separation, normal-vision
+ * floor and 3:1 contrast checks against the `--card` surface (#14171d).
+ * Status colours are RESERVED — never used as a chart series — and always ship
+ * with an icon + text label, which is what carries meaning for colour-vision
+ * deficiency (red vs green alone is not separable).
+ */
+
+:root {
+  --radius: 0.625rem;
+
+  /* surfaces */
+  --background: #0b0d11;
+  --foreground: #e8ecf2;
+  --card: #14171d;
+  --card-foreground: #e8ecf2;
+  --popover: #191d24;
+  --popover-foreground: #e8ecf2;
+
+  --primary: #3987e5;
+  --primary-foreground: #080b0f;
+  --secondary: #1e232c;
+  --secondary-foreground: #e8ecf2;
+  --muted: #1a1f27;
+  --muted-foreground: #98a2b3;
+  --accent: #212734;
+  --accent-foreground: #e8ecf2;
+  --destructive: #d03b3b;
+  --destructive-foreground: #ffffff;
+
+  --border: #262c36;
+  --input: #2c3340;
+  --ring: #3987e5;
+
+  /* sidebar */
+  --sidebar: #0e1116;
+  --sidebar-foreground: #cbd5e1;
+  --sidebar-primary: #3987e5;
+  --sidebar-primary-foreground: #080b0f;
+  --sidebar-accent: #1a1f27;
+  --sidebar-accent-foreground: #e8ecf2;
+  --sidebar-border: #1f2530;
+  --sidebar-ring: #3987e5;
+
+  /* categorical chart series — fixed order, never cycled */
+  --chart-1: #3987e5; /* blue */
+  --chart-2: #d95926; /* orange */
+  --chart-3: #199e70; /* aqua */
+  --chart-4: #c98500; /* yellow */
+  --chart-5: #d55181; /* magenta */
+
+  /* chart chrome */
+  --chart-grid: #232833;
+  --chart-axis: #333a47;
+
+  /* semantic status — reserved, always paired with an icon + label */
+  --health-excellent: #0ca30c;
+  --health-good: #16b8a6;
+  --health-warning: #fab219;
+  --health-critical: #d03b3b;
+
+  --severity-info: #6da7ec;
+  --severity-warning: #fab219;
+  --severity-critical: #d03b3b;
+
+  /* deltas */
+  --delta-up: #0ca30c;
+  --delta-down: #d03b3b;
+}
+
+/*
+ * `html` carries `class="dark"` so shadcn's `dark:` variants resolve. The token
+ * values live in `:root` because there is exactly one theme today; adding a light
+ * theme means adding a `:root:not(.dark)` block, and nothing else.
+ */
+.dark {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+
+  --color-health-excellent: var(--health-excellent);
+  --color-health-good: var(--health-good);
+  --color-health-warning: var(--health-warning);
+  --color-health-critical: var(--health-critical);
+
+  --color-severity-info: var(--severity-info);
+  --color-severity-warning: var(--severity-warning);
+  --color-severity-critical: var(--severity-critical);
+
+  --color-delta-up: var(--delta-up);
+  --color-delta-down: var(--delta-down);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Axis ticks and table numerics must line up vertically. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* UX principle 6: respect prefers-reduced-motion — micro-transitions only. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
