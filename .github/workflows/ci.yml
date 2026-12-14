@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # `verify` is typecheck + lint + test. The Convex CLI typechecks `convex/`
+      # again on push using convex/tsconfig.json, which is deliberately kept in
+      # step with tsconfig.convex.json so a deploy can never pass under looser
+      # rules than this job enforces.
+      - run: npm run verify
+      - run: npm run build
