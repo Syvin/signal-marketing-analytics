@@ -1,0 +1,17 @@
+{
+  "files": [],
+  "//": "Paths are duplicated here (not just in tsconfig.app.json) because the shadcn CLI resolves the `@` alias from tsconfig.json alone.",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@convex/*": ["./convex/*"]
+    }
+  },
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.convex.json" },
+    { "path": "./tsconfig.test.json" }
+  ]
+}
